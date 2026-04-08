@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Disorders — DSM-5-TR Diagnostic Criteria</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --surface: #1a1915;
+  --surface2: #222119;
+  --surface3: #2a2924;
+  --border: #3a3830;
+  --border-light: #4a4840;
+  --gold: #c9a96e;
+  --gold-light: #e0c48a;
+  --gold-dim: rgba(201,169,110,0.15);
+  --gold-dim2: rgba(201,169,110,0.08);
+  --text: #e8e4da;
+  --text-muted: #9a9485;
+  --text-dim: #6a6458;
+  --depressive: #7a9eb5;
+  --depressive-dim: rgba(122,158,181,0.15);
+  --manic: #c4877a;
+  --manic-dim: rgba(196,135,122,0.15);
+  --bipolar: #8fa87a;
+  --bipolar-dim: rgba(143,168,122,0.15);
+  --treatment: #a07ab5;
+  --treatment-dim: rgba(160,122,181,0.15);
+  --functional: #8fa878;
+  --dysfunctional: #c47a7a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, #1a1915 0%, #0f0e0c 60%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 48px 32px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+}
+.header-title-block { flex: 1; }
+.header-eyebrow {
+  font-family: 'DM Sans', sans-serif; font-weight: 400;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+header h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700; color: var(--text); line-height: 1.2;
+}
+header h1 em { font-style: italic; color: var(--gold-light); }
+.header-meta {
+  font-size: 11px; color: var(--text-muted); letter-spacing: 1px;
+  margin-top: 8px; font-weight: 400;
+}
+.header-controls {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.progress-badge {
+  background: var(--gold-dim); border: 1px solid var(--gold);
+  border-radius: 20px; padding: 6px 16px;
+  font-size: 12px; color: var(--gold); font-weight: 500;
+  white-space: nowrap;
+}
+.btn-group { display: flex; gap: 8px; }
+.btn {
+  background: transparent; border: 1px solid var(--border-light);
+  color: var(--text-muted); padding: 6px 14px; border-radius: 4px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400;
+  cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold); }
+.btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+/* ── NAV TABS ── */
+.tab-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px; overflow-x: auto;
+  display: flex; gap: 0;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  padding: 14px 20px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 400; letter-spacing: 0.5px; color: var(--text-muted);
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-dot {
+  display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; margin-right: 7px; vertical-align: middle;
+}
+
+/* ── MAIN LAYOUT ── */
+main { max-width: 1100px; margin: 0 auto; padding: 40px 48px 80px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  font-weight: 600; color: var(--text);
+}
+.section-header .section-subtitle {
+  font-size: 12px; color: var(--text-muted); margin-top: 2px;
+}
+.section-badge {
+  margin-left: auto; font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; padding: 4px 12px;
+  border-radius: 3px; font-weight: 500;
+}
+
+/* ── CONTINUUM ── */
+.continuum-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px 36px; margin-bottom: 32px;
+}
+.continuum-title {
+  font-family: 'Playfair Display', serif; font-size: 16px;
+  color: var(--gold); margin-bottom: 28px; text-align: center;
+  letter-spacing: 0.5px;
+}
+.continuum-markers {
+  display: flex; justify-content: space-between;
+  margin-top: 12px; gap: 12px;
+}
+.c-marker {
+  flex: 1; background: var(--surface2); border-radius: 8px;
+  padding: 14px 16px; border-top: 3px solid;
+}
+.c-marker.typ { border-color: var(--functional); }
+.c-marker.hypo-up { border-color: var(--manic); }
+.c-marker.mania { border-color: #e05050; }
+.c-marker.hypo-down { border-color: var(--depressive); }
+.c-marker.mde { border-color: #5080c0; }
+.c-marker-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.c-marker.typ .c-marker-label { color: var(--functional); }
+.c-marker.hypo-up .c-marker-label { color: var(--manic); }
+.c-marker.mania .c-marker-label { color: #e07070; }
+.c-marker.hypo-down .c-marker-label { color: var(--depressive); }
+.c-marker.mde .c-marker-label { color: #7090d0; }
+.c-marker p { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+
+/* ── CRITERIA BLOCKS ── */
+.criteria-intro {
+  background: var(--surface2); border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0; padding: 16px 20px; margin-bottom: 24px;
+  font-size: 13px; color: var(--text-muted); line-height: 1.6;
+}
+.criteria-intro strong { color: var(--text); }
+.criterion-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.criterion-block:hover { border-color: var(--border-light); }
+.criterion-block.checked { border-color: var(--gold) !important; }
+.criterion-header {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 20px; cursor: pointer; user-select: none;
+}
+.criterion-check {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 2px solid var(--border-light); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; margin-top: 1px;
+  background: transparent; cursor: pointer;
+}
+.criterion-check.checked {
+  background: var(--gold); border-color: var(--gold);
+}
+.criterion-check.checked::after {
+  content: '✓'; color: var(--bg); font-size: 13px; font-weight: 700;
+}
+.criterion-num {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  margin-top: -2px;
+}
+.criterion-content { flex: 1; min-width: 0; }
+.criterion-title {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  line-height: 1.4; margin-bottom: 3px;
+}
+.criterion-sub { font-size: 12px; color: var(--text-muted); }
+.criterion-expand {
+  flex-shrink: 0; color: var(--text-dim); font-size: 12px;
+  transition: transform 0.2s; margin-top: 3px;
+}
+.criterion-block.expanded .criterion-expand { transform: rotate(180deg); }
+.criterion-detail {
+  display: none; padding: 0 20px 18px 64px;
+}
+.criterion-block.expanded .criterion-detail { display: block; }
+.detail-note {
+  background: var(--surface2); border-radius: 6px;
+  padding: 12px 16px; font-size: 12.5px; color: var(--text-muted);
+  line-height: 1.6; margin-bottom: 8px;
+}
+.detail-note strong { color: var(--gold-light); }
+.detail-examples {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.example-tag {
+  font-size: 11px; padding: 3px 10px; border-radius: 12px;
+  color: var(--text-muted); background: var(--surface3); border: 1px solid var(--border);
+}
+
+/* ── REQUIRED BANNER ── */
+.required-banner {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--gold-dim); border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 8px; padding: 12px 18px; margin-bottom: 20px;
+  font-size: 12px; color: var(--gold); line-height: 1.5;
+}
+.required-banner .rb-icon { font-size: 16px; flex-shrink: 0; }
+
+/* ── SPECIFIER GRID ── */
+.specifier-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px; margin-bottom: 28px;
+}
+.specifier-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 18px 20px;
+  border-top: 3px solid var(--depressive);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.specifier-card:hover { transform: translateY(-1px); border-color: var(--depressive); }
+.specifier-name {
+  font-family: 'Playfair Display', serif; font-size: 14px;
+  font-weight: 600; color: var(--text); margin-bottom: 8px;
+}
+.specifier-symptoms { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+.specifier-tag {
+  display: inline-block; font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
+  background: var(--depressive-dim); color: var(--depressive);
+  margin-bottom: 8px;
+}
+
+/* ── COMPARISON TABLE ── */
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--surface); border-radius: 10px;
+  overflow: hidden; margin-bottom: 28px;
+  border: 1px solid var(--border);
+}
+.compare-table th {
+  background: var(--surface2); padding: 14px 20px;
+  font-size: 12px; font-weight: 600; letter-spacing: 1px;
+  text-align: left; border-bottom: 1px solid var(--border);
+}
+.compare-table th:first-child { color: var(--text-muted); }
+.compare-table th.bp1 { color: var(--manic); }
+.compare-table th.bp2 { color: var(--bipolar); }
+.compare-table td {
+  padding: 14px 20px; font-size: 13px; color: var(--text-muted);
+  border-bottom: 1px solid var(--border); vertical-align: top;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td:first-child { color: var(--text); font-weight: 400; }
+.bp-yes { color: var(--bipolar); font-weight: 500; }
+.bp-no { color: var(--dysfunctional); opacity: 0.7; }
+.bp-opt { color: var(--text-muted); font-style: italic; }
+
+/* ── TREATMENT CARDS ── */
+.treatment-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.treatment-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.treatment-card:hover { border-color: var(--border-light); }
+.treatment-card-header {
+  padding: 18px 20px 14px; cursor: pointer;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.treatment-type-badge {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 3px; margin-bottom: 8px;
+  display: inline-block;
+}
+.badge-pharm { background: var(--manic-dim); color: var(--manic); }
+.badge-bio { background: var(--depressive-dim); color: var(--depressive); }
+.badge-psycho { background: var(--treatment-dim); color: var(--treatment); }
+.badge-bipolar { background: var(--bipolar-dim); color: var(--bipolar); }
+.treatment-name {
+  font-family: 'Playfair Display', serif; font-size: 16px;
+  font-weight: 600; color: var(--text); line-height: 1.3;
+}
+.treatment-indication {
+  font-size: 11.5px; color: var(--text-muted); margin-top: 4px;
+}
+.treatment-expand-btn {
+  flex-shrink: 0; color: var(--text-dim); font-size: 12px;
+  transition: transform 0.2s;
+}
+.treatment-card.expanded .treatment-expand-btn { transform: rotate(180deg); }
+.treatment-body {
+  display: none; padding: 0 20px 18px; border-top: 1px solid var(--border);
+}
+.treatment-card.expanded .treatment-body { display: block; padding-top: 14px; }
+.t-section { margin-bottom: 12px; }
+.t-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 5px; font-weight: 500;
+}
+.t-text { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+.t-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.t-pill {
+  font-size: 11px; padding: 3px 10px; border-radius: 12px;
+  background: var(--surface3); border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ── IPT TABLE ── */
+.ipt-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--surface); border-radius: 10px;
+  overflow: hidden; border: 1px solid var(--border); margin-bottom: 28px;
+}
+.ipt-table th {
+  background: var(--surface2); padding: 14px 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  text-align: left; border-bottom: 1px solid var(--border); color: var(--text-muted);
+}
+.ipt-table td {
+  padding: 14px 20px; font-size: 12.5px; vertical-align: top;
+  border-bottom: 1px solid var(--border); color: var(--text-muted);
+}
+.ipt-table tr:last-child td { border-bottom: none; }
+.ipt-table td:first-child {
+  font-weight: 600; color: var(--treatment); width: 28%;
+  font-size: 13px;
+}
+
+/* ── DIGFAST MNEMONIC ── */
+.mnemonic-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 8px; margin-bottom: 24px;
+}
+@media (max-width: 900px) { .mnemonic-grid { grid-template-columns: repeat(4, 1fr); } }
+.mnem-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 12px; text-align: center;
+}
+.mnem-letter {
+  font-family: 'Playfair Display', serif; font-size: 26px;
+  font-weight: 700; color: var(--manic); line-height: 1;
+  display: block; margin-bottom: 4px;
+}
+.mnem-word { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* ── CLINICAL DECISION HELPER ── */
+.decision-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 32px; margin-bottom: 28px;
+}
+.decision-title {
+  font-family: 'Playfair Display', serif; font-size: 16px;
+  color: var(--gold); margin-bottom: 20px;
+}
+.decision-step {
+  display: flex; gap: 16px; margin-bottom: 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.decision-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gold-dim); border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: var(--gold); margin-top: 1px;
+}
+.step-text { flex: 1; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.step-text strong { color: var(--text); }
+.step-outcomes { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.outcome-tag {
+  font-size: 11px; padding: 3px 10px; border-radius: 12px;
+  border: 1px solid; cursor: default;
+}
+
+/* ── UTILITY ── */
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+.alert-box {
+  background: rgba(200, 80, 80, 0.1); border: 1px solid rgba(200, 80, 80, 0.3);
+  border-radius: 8px; padding: 14px 18px; font-size: 12.5px;
+  color: #d08080; margin-bottom: 20px; line-height: 1.6;
+}
+.alert-box strong { color: #e09090; }
+
+/* ── SYMPTOM COUNTER ── */
+.sym-counter-wrap {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.sym-count-display {
+  font-family: 'Playfair Display', serif; font-size: 42px;
+  font-weight: 700; color: var(--gold); line-height: 1;
+  min-width: 50px; text-align: center;
+}
+.sym-count-label { font-size: 12px; color: var(--text-muted); }
+.sym-threshold {
+  margin-left: auto; background: var(--gold-dim); border: 1px solid var(--gold);
+  border-radius: 8px; padding: 10px 16px; font-size: 12px;
+  color: var(--gold); line-height: 1.5;
+}
+.sym-threshold.met { background: rgba(143,168,122,0.2); border-color: var(--bipolar); color: var(--bipolar); }
+.sym-threshold.not-met { background: rgba(196,135,122,0.1); border-color: var(--manic); color: var(--manic); }
+
+/* ══ DIAGNOSTIC OVERVIEW CARDS (NEW) ══ */
+.dx-overview-intro {
+  background: var(--surface2); border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 14px 20px; margin-bottom: 32px;
+  font-size: 13px; color: var(--text-muted); line-height: 1.6;
+}
+.dx-overview-intro strong { color: var(--text); }
+
+.dx-group-header {
+  display: flex; align-items: center; gap: 14px;
+  margin: 36px 0 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.dx-group-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.dx-group-header h3 {
+  font-family: 'Playfair Display', serif; font-size: 18px;
+  font-weight: 600; color: var(--text);
+}
+.dx-group-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.dx-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 16px; margin-bottom: 8px;
+}
+@media (max-width: 980px) { .dx-grid { grid-template-columns: 1fr; } }
+
+.dx-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+  display: flex; flex-direction: column;
+  border-top: 3px solid var(--border);
+}
+.dx-card:hover { border-color: var(--border-light); transform: translateY(-1px); }
+
+.dx-card-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.dx-header-left { flex: 1; }
+
+.dx-badge {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 3px; margin-bottom: 8px;
+  display: inline-block; font-weight: 500;
+}
+.dx-badge.dep { background: var(--depressive-dim); color: var(--depressive); }
+.dx-badge.bip { background: var(--bipolar-dim); color: var(--bipolar); }
+.dx-badge.man { background: var(--manic-dim); color: var(--manic); }
+.dx-badge.oth { background: rgba(154,148,144,0.15); color: #9a9490; }
+.dx-badge.chd { background: rgba(192,168,112,0.15); color: #c0a870; }
+
+.dx-card-name {
+  font-family: 'Playfair Display', serif; font-size: 16px;
+  font-weight: 700; color: var(--text); line-height: 1.25; margin-bottom: 4px;
+}
+.dx-card-abbrev {
+  font-size: 10px; color: var(--text-dim); letter-spacing: 0.5px;
+}
+
+.dx-threshold-pill {
+  display: inline-flex; align-items: center;
+  font-size: 10.5px; padding: 5px 12px; border-radius: 20px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text-muted); font-weight: 500; white-space: nowrap;
+  align-self: flex-start; flex-shrink: 0; line-height: 1.3; text-align: right;
+}
+
+.dx-body {
+  padding: 16px 22px 0; flex: 1;
+}
+
+.dx-section-lbl {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 9px; margin-top: 14px;
+}
+.dx-section-lbl:first-child { margin-top: 0; }
+
+.dx-crit {
+  display: flex; gap: 9px; margin-bottom: 7px; align-items: flex-start;
+}
+.dx-crit-key {
+  font-size: 10px; font-weight: 700; min-width: 22px;
+  padding-top: 2px; letter-spacing: 0.5px; flex-shrink: 0;
+}
+.dx-crit-val {
+  font-size: 12px; color: var(--text-muted); line-height: 1.55; flex: 1;
+}
+.dx-crit-val strong { color: var(--text); }
+.dx-crit-val .highlight { color: var(--gold-light); }
+
+.dx-sub-list {
+  margin: 5px 0 0 4px; padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+.dx-sub-list li {
+  font-size: 11.5px; color: var(--text-dim); line-height: 1.5; margin-bottom: 3px;
+  list-style: none; padding-left: 4px;
+}
+.dx-sub-list li::before { content: '·'; margin-right: 5px; color: var(--text-dim); }
+
+.dx-diff-note {
+  margin: 14px 0 0; padding: 10px 14px;
+  background: var(--surface2); border-radius: 6px;
+  font-size: 11.5px; color: var(--text-muted); line-height: 1.5;
+  border-left: 2px solid var(--border-light);
+}
+.dx-diff-note strong { color: var(--gold-light); }
+
+.dx-card-footer {
+  padding: 12px 22px 14px; margin-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+}
+.dx-card-footer span {
+  font-size: 10.5px; color: var(--text-dim); flex: 1;
+}
+.dx-go-btn {
+  background: transparent; border: 1px solid var(--border-light);
+  color: var(--text-muted); padding: 5px 14px; border-radius: 4px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+  cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s;
+}
+.dx-go-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── MANIA SYM COUNTER ── */
+.mania-counter-wrap {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px; margin-bottom: 28px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  header { padding: 24px; }
+  .tab-nav { padding: 0 24px; }
+  main { padding: 28px 24px 60px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .header-controls { align-items: flex-start; }
+  .continuum-markers { flex-direction: column; }
+  .mnemonic-grid { grid-template-columns: repeat(4, 1fr); }
+  .dx-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-title-block">
+      <div class="header-eyebrow">DSM-5-TR · APA 2022 · Jennings 2023 · Clinical Reference</div>
+      <h1>Mood Disorders — <em>Diagnostic Criteria</em></h1>
+      <div class="header-meta">Depressive Disorders · Bipolar Spectrum · Treatment Protocols · Chapter 7</div>
+    </div>
+    <div class="header-controls">
+      <div class="progress-badge" id="progressBadge">0 / 0 checked</div>
+      <div class="btn-group">
+        <button class="btn" onclick="expandAll()">Expand all</button>
+        <button class="btn" onclick="collapseAll()">Collapse</button>
+        <button class="btn" onclick="clearChecks()">Clear checks</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showPanel('continuum', this)">
+    <span class="tab-dot" style="background:#b0b870"></span>Overview
+  </button>
+  <button class="tab-btn" onclick="showPanel('mdd', this)">
+    <span class="tab-dot" style="background:var(--depressive)"></span>MDD Criteria
+  </button>
+  <button class="tab-btn" onclick="showPanel('specifiers', this)">
+    <span class="tab-dot" style="background:var(--depressive)"></span>MDE Specifiers
+  </button>
+  <button class="tab-btn" onclick="showPanel('mania', this)">
+    <span class="tab-dot" style="background:var(--manic)"></span>Manic Episode
+  </button>
+  <button class="tab-btn" onclick="showPanel('bipolar', this)">
+    <span class="tab-dot" style="background:var(--bipolar)"></span>Bipolar I vs II
+  </button>
+  <button class="tab-btn" onclick="showPanel('treatment', this)">
+    <span class="tab-dot" style="background:var(--treatment)"></span>Treatment
+  </button>
+  <button class="tab-btn" onclick="showPanel('decision', this)">
+    <span class="tab-dot" style="background:var(--gold)"></span>Clinical Decision
+  </button>
+</nav>
+
+<main>
+
+<!-- ══════════════ PANEL: OVERVIEW (REDESIGNED) ══════════════ -->
+<div id="panel-continuum" class="panel active">
+
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(180,180,100,0.1)">🎭</div>
+    <div>
+      <h2>Differential Diagnostic Overview</h2>
+      <div class="section-subtitle">All DSM-5-TR criteria at a glance — scan to determine which disorder fits, then open the detail tab</div>
+    </div>
+  </div>
+
+  <!-- CONTINUUM BAR -->
+  <div class="continuum-wrap">
+    <div class="continuum-title">Functional ←————————————————————————→ Dysfunctional</div>
+    <div style="position:relative; height:28px; border-radius:14px; background:linear-gradient(90deg,#5a7a5a 0%,#a0a050 25%,#c8c870 40%,#85a8b8 65%,#5070a0 100%); margin-bottom:40px;"></div>
+    <div class="continuum-markers">
+      <div class="c-marker typ">
+        <div class="c-marker-label">↑ Typical mood</div>
+        <p>Feeling blue or down but able to function normally; feeling happy and exuberant because something good happened</p>
+      </div>
+      <div class="c-marker hypo-up">
+        <div class="c-marker-label">↑ Hypomania</div>
+        <p>Moderate and frequent elation, inflated self-esteem, some impulsiveness, high energy — potentially meets criteria</p>
+      </div>
+      <div class="c-marker mania">
+        <div class="c-marker-label">↑ Manic Episode</div>
+        <p>Expansive mood including irritability, grandiosity, racing thoughts, and decreased need for sleep — significantly interferes with functioning</p>
+      </div>
+      <div class="c-marker hypo-down">
+        <div class="c-marker-label">↓ Depression</div>
+        <p>Moderate and frequent symptoms of sadness, apathy, fatigue that somewhat interfere with functioning — potentially meets criteria</p>
+      </div>
+      <div class="c-marker mde">
+        <div class="c-marker-label">↓ Major Depressive Episode</div>
+        <p>Severe symptoms of sadness, apathy, hopelessness, low energy that significantly interfere with functioning</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dx-overview-intro">
+    <strong>How to use this page:</strong> Each card below shows the complete DSM-5-TR criteria for one disorder. Scan the criteria to identify which diagnosis best fits the clinical presentation. Gateway symptoms and key thresholds are highlighted. Once you've identified the likely diagnosis, tap <strong>Full Criteria →</strong> to open the detailed interactive checklist.
+  </div>
+
+  <!-- ── DEPRESSIVE DISORDERS ── -->
+  <div class="dx-group-header" style="margin-top: 8px">
+    <div class="dx-group-icon" style="background:var(--depressive-dim)">🔷</div>
+    <div>
+      <h3>Depressive Disorders</h3>
+      <div class="dx-group-sub">Unipolar depression spectrum — no manic or hypomanic episodes</div>
+    </div>
+  </div>
+
+  <div class="dx-grid">
+
+    <!-- MDD CARD -->
+    <div class="dx-card" style="border-top-color: var(--depressive)">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge dep">Depressive</span>
+          <div class="dx-card-name">Major Depressive Disorder</div>
+          <div class="dx-card-abbrev">MDD · F32 / F33</div>
+        </div>
+        <div class="dx-threshold-pill">≥5 of 9 symptoms<br>≥2 weeks</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Criterion A — Core symptoms (≥5; must include A1 or A2)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A1</span>
+          <span class="dx-crit-val"><strong class="highlight">GATEWAY</strong> Depressed mood most of the day, nearly every day (in children/adolescents: may be irritable)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A2</span>
+          <span class="dx-crit-val"><strong class="highlight">GATEWAY</strong> Markedly diminished interest or pleasure in all/almost all activities (anhedonia)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A3</span>
+          <span class="dx-crit-val">Significant weight loss/gain (>5%/month) or appetite decrease/increase; in children, failure to make expected gains</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A4</span>
+          <span class="dx-crit-val">Insomnia or hypersomnia nearly every day</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A5</span>
+          <span class="dx-crit-val">Psychomotor agitation or retardation observable by others (not merely subjective)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A6</span>
+          <span class="dx-crit-val">Fatigue or loss of energy nearly every day</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A7</span>
+          <span class="dx-crit-val">Feelings of worthlessness or excessive/inappropriate guilt (may be delusional) nearly every day</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A8</span>
+          <span class="dx-crit-val">Diminished ability to think, concentrate, or indecisiveness nearly every day</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--depressive)">A9</span>
+          <span class="dx-crit-val">Recurrent thoughts of death, suicidal ideation, or suicide attempt/specific plan</span>
+        </div>
+        <div class="dx-section-lbl">Criteria B–E (all must be satisfied)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">B</span>
+          <span class="dx-crit-val">Clinically significant distress or impairment in social, occupational, or other functioning</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">C</span>
+          <span class="dx-crit-val">Not attributable to physiological effects of a substance or another medical condition</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Not better explained by schizoaffective disorder, schizophrenia, or other psychotic spectrum disorders</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val"><strong>No lifetime manic or hypomanic episode</strong> (unless substance-induced or due to medical condition)</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> Even one past manic episode → Bipolar I. Past hypomanic episode → Bipolar II. Always probe full mood history. Chronic low-level depression → consider PDD.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>~7% adult prevalence · Episodic but 80% relapse after 2 episodes</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('mdd')">Full Criteria →</button>
+      </div>
+    </div>
+
+    <!-- PDD CARD -->
+    <div class="dx-card" style="border-top-color: #9a9490">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge oth">Depressive</span>
+          <div class="dx-card-name">Persistent Depressive Disorder</div>
+          <div class="dx-card-abbrev">PDD / Dysthymia · F34.1</div>
+        </div>
+        <div class="dx-threshold-pill">Depressed mood<br>≥2 years (≥1 yr child)</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Criterion A — Duration requirement</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#9a9490">A</span>
+          <span class="dx-crit-val">Depressed mood most of the day, more days than not, for <strong>≥2 years</strong> (≥1 year in children/adolescents), by subjective report or observation</span>
+        </div>
+        <div class="dx-section-lbl">Criterion B — ≥2 of the following while depressed</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#9a9490">B</span>
+          <span class="dx-crit-val">At least <strong>2 of 6</strong>:
+            <ul class="dx-sub-list">
+              <li>Poor appetite or overeating</li>
+              <li>Insomnia or hypersomnia</li>
+              <li>Low energy or fatigue</li>
+              <li>Low self-esteem</li>
+              <li>Poor concentration or difficulty deciding</li>
+              <li>Feelings of hopelessness</li>
+            </ul>
+          </span>
+        </div>
+        <div class="dx-section-lbl">Criteria C–H (all required)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">C</span>
+          <span class="dx-crit-val">Never without symptoms in A & B for <strong>>2 consecutive months</strong> during the 2-year period</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Criteria for MDD may be continuously present for 2 years ("double depression")</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val">No manic or hypomanic episode; criteria for cyclothymia never met</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">F</span>
+          <span class="dx-crit-val">Not better explained by schizoaffective or psychotic spectrum disorders</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">G</span>
+          <span class="dx-crit-val">Not attributable to substance or medical condition</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">H</span>
+          <span class="dx-crit-val">Causes clinically significant distress or impairment</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> PDD = chronic (≥2 yr) but lower intensity. MDD = episodic with fuller symptom picture. "Double depression" = PDD with superimposed MDE. Duration without relief is the key distinguishing feature from MDD.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>Chronic, lower-intensity · "Double depression" possible</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('mdd')">Full Criteria →</button>
+      </div>
+    </div>
+
+    <!-- PMDD CARD -->
+    <div class="dx-card" style="border-top-color: #c090b0">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge dep" style="background:rgba(192,144,176,0.15); color:#c090b0">Depressive</span>
+          <div class="dx-card-name">Premenstrual Dysphoric Disorder</div>
+          <div class="dx-card-abbrev">PMDD · F32.81</div>
+        </div>
+        <div class="dx-threshold-pill">≥5 symptoms<br>Final week before menses</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Criterion A — Timing pattern</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c090b0">A</span>
+          <span class="dx-crit-val">In most menstrual cycles, ≥5 symptoms in the <strong>final week before menses</strong>, improving within a few days after menses onset, becoming minimal/absent in the week post-menses</span>
+        </div>
+        <div class="dx-section-lbl">Criterion B — ≥1 must be present (mood symptoms)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c090b0">B</span>
+          <span class="dx-crit-val">At least <strong>1 of 4</strong> affective symptoms:
+            <ul class="dx-sub-list">
+              <li>Marked affective lability (mood swings, tearfulness, rejection sensitivity)</li>
+              <li>Marked irritability/anger or increased interpersonal conflicts</li>
+              <li>Marked depressed mood, hopelessness, or self-deprecation</li>
+              <li>Marked anxiety/tension, feeling keyed up or on edge</li>
+            </ul>
+          </span>
+        </div>
+        <div class="dx-section-lbl">Criterion C — Additional symptoms (B + C together = ≥5 total)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c090b0">C</span>
+          <span class="dx-crit-val">≥1 additional from:
+            <ul class="dx-sub-list">
+              <li>Decreased interest in usual activities</li>
+              <li>Subjective difficulty concentrating</li>
+              <li>Lethargy, easy fatigability, marked lack of energy</li>
+              <li>Marked change in appetite; overeating or food cravings</li>
+              <li>Hypersomnia or insomnia</li>
+              <li>Sense of being overwhelmed or out of control</li>
+              <li>Physical symptoms: breast tenderness, joint/muscle pain, bloating, weight gain</li>
+            </ul>
+          </span>
+        </div>
+        <div class="dx-section-lbl">Criteria D–F</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Markedly interferes with work, school, usual activities, or relationships</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val">Not merely exacerbation of another disorder (though may be superimposed on one)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">F</span>
+          <span class="dx-crit-val">Confirmed by prospective daily ratings for <strong>≥2 symptomatic cycles</strong> (may be diagnosed provisionally)</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> PMDD ≠ PMS (must cause significant impairment). Symptoms remit after menses — this cyclical pattern is defining. Affects ~2–8% of women with regular cycles.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>2–8% prevalence · Cyclical pattern confirms diagnosis</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('mdd')">Full Criteria →</button>
+      </div>
+    </div>
+
+    <!-- DMDD CARD -->
+    <div class="dx-card" style="border-top-color: #c0a870">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge chd">Childhood</span>
+          <div class="dx-card-name">Disruptive Mood Dysregulation Disorder</div>
+          <div class="dx-card-abbrev">DMDD · F34.81 · Ages 6–18</div>
+        </div>
+        <div class="dx-threshold-pill">Outbursts ≥3×/wk<br>≥12 months duration</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Core Criteria A–D</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c0a870">A</span>
+          <span class="dx-crit-val">Severe recurrent <strong>temper outbursts</strong> (verbal rages and/or physical aggression against people or property) grossly out of proportion in intensity or duration to the provocation</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c0a870">B</span>
+          <span class="dx-crit-val">Outbursts are inconsistent with the child's developmental level</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c0a870">C</span>
+          <span class="dx-crit-val">Outbursts occur on average <strong>≥3×/week</strong></span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#c0a870">D</span>
+          <span class="dx-crit-val"><strong>Between outbursts:</strong> mood is persistently irritable or angry most of the day, nearly every day, <em>observable by others</em></span>
+        </div>
+        <div class="dx-section-lbl">Criteria E–J (duration, setting, age)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val">Criteria A–D present for <strong>≥12 months</strong>, never absent for >3 consecutive months</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">F</span>
+          <span class="dx-crit-val">Criteria A and D present in <strong>≥2 of 3 settings</strong> (home, school, peers); severe in at least one</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">G</span>
+          <span class="dx-crit-val">Diagnosis not first made before age 6 or after age 18</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">H</span>
+          <span class="dx-crit-val">Age of onset of A–E before 10 years</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">I</span>
+          <span class="dx-crit-val">No distinct period >1 day meeting full criteria for manic/hypomanic episode</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">J</span>
+          <span class="dx-crit-val">Behaviors not exclusively during MDE; not better explained by ASD, PTSD, separation anxiety, PDD, or substance use</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> Created specifically to prevent over-diagnosis of bipolar disorder in children. DMDD = chronic irritability. Bipolar = distinct episodic mood elevation. DMDD cannot coexist with ODD or intermittent explosive disorder.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>Cannot coexist with ODD or Bipolar Disorder</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('mdd')">Full Criteria →</button>
+      </div>
+    </div>
+
+  </div><!-- /dx-grid depressive -->
+
+  <!-- ── BIPOLAR SPECTRUM ── -->
+  <div class="dx-group-header">
+    <div class="dx-group-icon" style="background:var(--bipolar-dim)">⚡</div>
+    <div>
+      <h3>Bipolar & Related Disorders</h3>
+      <div class="dx-group-sub">Mood episodes include elevation — mania, hypomania, or subthreshold cycling</div>
+    </div>
+  </div>
+
+  <div class="dx-grid">
+
+    <!-- BIPOLAR I CARD -->
+    <div class="dx-card" style="border-top-color: var(--manic)">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge man">Bipolar</span>
+          <div class="dx-card-name">Bipolar I Disorder</div>
+          <div class="dx-card-abbrev">BP-I · F31.x</div>
+        </div>
+        <div class="dx-threshold-pill">≥1 lifetime<br>Manic Episode</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Manic Episode Criterion A — Elevated mood + energy</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--manic)">A</span>
+          <span class="dx-crit-val">Distinct period of abnormally and persistently <strong>elevated, expansive, or irritable mood</strong> AND persistently increased goal-directed activity or energy, lasting <strong>≥1 week</strong>, most of the day, nearly every day (any duration if hospitalisation required)</span>
+        </div>
+        <div class="dx-section-lbl">Manic Episode Criterion B — ≥3 DIGFAST symptoms (≥4 if only irritable)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--manic)">B</span>
+          <span class="dx-crit-val">At least <strong>3 of 7</strong> (4 if mood is only irritable):
+            <ul class="dx-sub-list">
+              <li><strong>D</strong> — Distractibility (attention easily drawn to unimportant stimuli)</li>
+              <li><strong>I</strong> — Increased goal-directed activity or psychomotor agitation</li>
+              <li><strong>G</strong> — Grandiosity / inflated self-esteem</li>
+              <li><strong>F</strong> — Flight of ideas or subjectively racing thoughts</li>
+              <li><strong>A</strong> — Abnormally decreased need for sleep (feels rested after only 3 hrs)</li>
+              <li><strong>S</strong> — More talkative than usual / pressured speech</li>
+              <li><strong>T</strong> — Excessive involvement in activities with high potential for harm</li>
+            </ul>
+          </span>
+        </div>
+        <div class="dx-section-lbl">Manic Episode Criteria C–D</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">C</span>
+          <span class="dx-crit-val">Mood disturbance causes <strong>marked impairment</strong>, requires hospitalisation to prevent harm, or has psychotic features</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Not attributable to substance or another medical condition</span>
+        </div>
+        <div class="dx-section-lbl">Disorder-Level Note</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">—</span>
+          <span class="dx-crit-val">MDE and hypomanic episodes frequently co-occur but are <strong>not required</strong> for the diagnosis. ≥1 lifetime manic episode = Bipolar I, regardless of depressive history.</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> BP-I vs BP-II = full mania vs hypomania only. Full mania causes marked impairment or requires hospitalisation. Antidepressant-induced mania that persists counts toward BP-I diagnosis.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>Highest suicide risk among mood disorders</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('mania')">Full Criteria →</button>
+      </div>
+    </div>
+
+    <!-- BIPOLAR II CARD -->
+    <div class="dx-card" style="border-top-color: var(--bipolar)">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge bip">Bipolar</span>
+          <div class="dx-card-name">Bipolar II Disorder</div>
+          <div class="dx-card-abbrev">BP-II · F31.81</div>
+        </div>
+        <div class="dx-threshold-pill">≥1 Hypomanic Ep.<br>+ ≥1 MDE · No mania</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Disorder-Level Criteria A–B</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">A</span>
+          <span class="dx-crit-val">Criteria met for <strong>≥1 hypomanic episode</strong> AND <strong>≥1 major depressive episode</strong></span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">B</span>
+          <span class="dx-crit-val"><strong>No manic episode has ever occurred</strong> — presence of even one full manic episode = Bipolar I</span>
+        </div>
+        <div class="dx-section-lbl">Hypomanic Episode Criteria (A–F)</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-A</span>
+          <span class="dx-crit-val">Same elevated/irritable mood + increased activity, but <strong>≥4 consecutive days</strong> (not 7)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-B</span>
+          <span class="dx-crit-val">Same ≥3 DIGFAST symptoms as mania (≥4 if only irritable)</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-C</span>
+          <span class="dx-crit-val">Episode is an <strong>unequivocal change</strong> in functioning, uncharacteristic of the person when not symptomatic</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-D</span>
+          <span class="dx-crit-val">Change in mood and functioning is <strong>observable by others</strong></span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-E</span>
+          <span class="dx-crit-val"><strong>Not severe enough</strong> to cause marked impairment, no hospitalisation required, <strong>no psychotic features</strong></span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--bipolar)">Hyp-F</span>
+          <span class="dx-crit-val">Not attributable to substance or medical condition</span>
+        </div>
+        <div class="dx-section-lbl">Disorder-Level Criteria C–E</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">C</span>
+          <span class="dx-crit-val">Symptoms cause clinically significant distress or impairment</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Not attributable to substance or medical condition</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val">Not better explained by schizoaffective or other psychotic spectrum disorder</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> Commonly misdiagnosed as recurrent MDD. Key probe: <em>"Have you ever had a period of unusually elevated mood, energy, or activity?"</em>. Full mania (even once) = BP-I. No manic episode ever = BP-II.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>Often misdiagnosed as MDD · always probe mood history</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('bipolar')">Full Criteria →</button>
+      </div>
+    </div>
+
+    <!-- CYCLOTHYMIA CARD -->
+    <div class="dx-card" style="border-top-color: #9090b0">
+      <div class="dx-card-header">
+        <div class="dx-header-left">
+          <span class="dx-badge bip" style="background:rgba(144,144,176,0.15); color:#9090b0">Bipolar</span>
+          <div class="dx-card-name">Cyclothymic Disorder</div>
+          <div class="dx-card-abbrev">Cyclothymia · F34.0</div>
+        </div>
+        <div class="dx-threshold-pill">Subthreshold symptoms<br>≥2 years (≥1 yr child)</div>
+      </div>
+      <div class="dx-body">
+        <div class="dx-section-lbl">Criterion A — Chronic subthreshold cycling</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#9090b0">A</span>
+          <span class="dx-crit-val">For <strong>≥2 years</strong> (≥1 year in children/adolescents), numerous periods with <strong>hypomanic symptoms that do not meet full criteria</strong> for a hypomanic episode, AND numerous periods with <strong>depressive symptoms that do not meet full criteria</strong> for an MDE</span>
+        </div>
+        <div class="dx-section-lbl">Criteria B–F</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#9090b0">B</span>
+          <span class="dx-crit-val">During the 2-year period, hypomanic or depressive symptoms present for <strong>≥half the time</strong>, and never absent for <strong>>2 consecutive months</strong></span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:#9090b0">C</span>
+          <span class="dx-crit-val">Criteria for <strong>MDE, manic episode, or hypomanic episode have never been met</strong> during the first 2 years</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">D</span>
+          <span class="dx-crit-val">Not better explained by schizoaffective, schizophrenia, schizophreniform, or other psychotic spectrum disorder</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">E</span>
+          <span class="dx-crit-val">Not attributable to physiological effects of a substance or another medical condition</span>
+        </div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">F</span>
+          <span class="dx-crit-val">Symptoms cause clinically significant distress or impairment in functioning</span>
+        </div>
+        <div class="dx-section-lbl">Clinical Note</div>
+        <div class="dx-crit">
+          <span class="dx-crit-key" style="color:var(--text-dim)">—</span>
+          <span class="dx-crit-val">There is a <strong>15–50% risk of eventual development</strong> of Bipolar I or II. Symptoms must be subthreshold — once full criteria for any episode are met, diagnosis is upgraded.</span>
+        </div>
+        <div class="dx-diff-note">
+          <strong>Key differential:</strong> Cyclothymia = "soft" bipolar phenotype, chronic instability but subthreshold symptoms. The moment a full MDE, manic, or hypomanic episode occurs during the first 2 years, cyclothymia can no longer be diagnosed.
+        </div>
+      </div>
+      <div class="dx-card-footer">
+        <span>15–50% risk of developing Bipolar I or II over time</span>
+        <button class="dx-go-btn" onclick="showPanelFromBtn('bipolar')">Full Criteria →</button>
+      </div>
+    </div>
+
+  </div><!-- /dx-grid bipolar -->
+
+</div><!-- /panel-continuum -->
+
+<!-- ══════════════ PANEL: MDD CRITERIA ══════════════ -->
+<div id="panel-mdd" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--depressive-dim)">🔷</div>
+    <div>
+      <h2>DSM-5-TR Criteria for Major Depressive Disorder</h2>
+      <div class="section-subtitle">Tick each criterion as you assess it — counter updates automatically</div>
+    </div>
+    <div class="section-badge" style="background:var(--depressive-dim); color:var(--depressive)">TABLE 1</div>
+  </div>
+
+  <div class="sym-counter-wrap">
+    <div>
+      <div class="sym-count-display" id="mddSymCount">0</div>
+      <div class="sym-count-label">Criterion A symptoms checked</div>
+    </div>
+    <div style="font-size:13px; color:var(--text-muted); line-height:1.6; flex:1">
+      At least <strong style="color:var(--text)">one</strong> must be <strong style="color:var(--depressive)">depressed mood (A1)</strong> or <strong style="color:var(--depressive)">anhedonia (A2)</strong>.
+    </div>
+    <div class="sym-threshold" id="mddThresholdBadge">Need ≥ 5 of 9 for Criterion A</div>
+  </div>
+
+  <div class="required-banner">
+    <div class="rb-icon">⚠️</div>
+    <div><strong>Criterion A:</strong> Five or more of the following symptoms present during the same 2-week period, representing a change from previous functioning. At least one must be (1) depressed mood or (2) loss of interest/pleasure.</div>
+  </div>
+
+  <div id="mdd-criteria">
+    <div class="criterion-block" id="mdd-a1">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A1</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Depressed mood — most of the day, nearly every day</div>
+          <div class="criterion-sub">Subjective report or observation. In children/adolescents: can be irritable mood. <strong style="color:#e09090">GATEWAY SYMPTOM</strong></div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">
+          <strong>Key distinction:</strong> Sad, empty, or hopeless — as reported by the person OR observed by others (appears tearful). In children and adolescents, irritable mood may substitute for depressed mood.
+        </div>
+        <div class="detail-examples">
+          <span class="example-tag">Tearfulness</span><span class="example-tag">Emptiness</span><span class="example-tag">Hopelessness</span><span class="example-tag">Persistent sadness</span><span class="example-tag">Irritability (peds)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a2">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A2</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Markedly diminished interest or pleasure (Anhedonia)</div>
+          <div class="criterion-sub">In all or almost all activities — most of the day, nearly every day. <strong style="color:#e09090">GATEWAY SYMPTOM</strong></div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">
+          <strong>Anhedonia</strong> goes beyond "not feeling like it." Even when the individual forces themselves to engage in previously enjoyable activities, they report feeling no emotion.
+        </div>
+        <div class="detail-examples">
+          <span class="example-tag">Loss of pleasure</span><span class="example-tag">Loss of interest</span><span class="example-tag">Emotional flatness</span><span class="example-tag">Activities feel pointless</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a3">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A3</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Significant weight loss / gain or appetite change</div>
+          <div class="criterion-sub">Change of >5% body weight in a month, or daily appetite change. In children: failure to make expected weight gains.</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Can go in either direction. The atypical specifier is associated with weight gain/hyperphagia. Threshold: more than 5% of body weight in a month.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a4">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A4</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Insomnia or hypersomnia — nearly every day</div>
+          <div class="criterion-sub">Sleep disruption in either direction</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">
+          <strong>Early morning awakening</strong> (waking 2+ hrs before normal time, unable to return to sleep) is associated with the <strong>melancholic specifier</strong>. Hypersomnia is more associated with the <strong>atypical specifier</strong>.
+        </div>
+        <div class="detail-examples">
+          <span class="example-tag">Early waking (melancholic)</span><span class="example-tag">Difficulty falling asleep</span><span class="example-tag">Hypersomnia (atypical)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a5">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A5</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Psychomotor agitation or retardation — nearly every day</div>
+          <div class="criterion-sub">Observable by others — NOT merely subjective feelings of restlessness or slowing</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">
+          <strong>Retardation:</strong> physically observable slowing of movement, speech, and thought.<br><br>
+          <strong>Agitation:</strong> cannot sit still, fidgets, moves aimlessly, wrings hands. Must be observable by others, not just subjectively felt.
+        </div>
+        <div class="detail-examples">
+          <span class="example-tag">Slowed speech</span><span class="example-tag">Slowed movement</span><span class="example-tag">Restlessness</span><span class="example-tag">Aimless pacing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a6">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A6</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Fatigue or loss of energy — nearly every day</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Pervasive lack of energy — even small tasks feel exhausting. Distinct from medical fatigue: this is mood-driven and often worse in the morning.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a7">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A7</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Feelings of worthlessness or excessive / inappropriate guilt</div>
+          <div class="criterion-sub">May be delusional — nearly every day. Not merely self-reproach about being sick.</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Guilt that is disproportionate, inappropriate to circumstances, or of delusional intensity. Distinguish from realistic guilt about actual wrongdoing. Core to the <strong>melancholic specifier.</strong></div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a8">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A8</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Diminished ability to think, concentrate, or indecisiveness</div>
+          <div class="criterion-sub">Nearly every day — by subjective account or observed by others</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Cognitive slowing: difficulty sustaining attention, making decisions, retaining new information. Important: establish this is a change from prior functioning, temporally linked to depressed mood.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block" id="mdd-a9">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">A9</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Recurrent thoughts of death, suicidal ideation, or attempt</div>
+          <div class="criterion-sub">Not just fear of dying — recurrent SI without a plan, with a plan, or attempt</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="alert-box"><strong>Clinical priority:</strong> Always assess passive vs. active ideation, presence of plan, means access, and intent. This criterion demands immediate risk assessment in every clinical contact.</div>
+        <div class="detail-note">Ranges from passive death wish → recurrent ideation without plan → specific plan → attempt. Each level requires a graduated clinical response.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="required-banner" style="background:var(--depressive-dim); border-color:var(--depressive); color:var(--depressive)">
+    <div class="rb-icon">✓</div>
+    <div><strong>Criteria B–E must also be satisfied:</strong></div>
+  </div>
+
+  <div id="mdd-bce-criteria">
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd-bce')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">B</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Clinically significant distress or impairment in functioning</div>
+          <div class="criterion-sub">Social, occupational, or other important areas of functioning</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">The gateway to clinical significance. Symptoms must cause meaningful impairment — not merely be present. Distinguishes a DSM diagnosis from subclinical mood variation.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd-bce')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">C</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Not attributable to physiological effects of a substance or medical condition</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Rule out: hypothyroidism, medications (steroids, beta blockers), substance use/withdrawal. Criteria A–C together = a major depressive episode.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd-bce')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">D</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Not better explained by schizoaffective, schizophrenia, or psychotic disorders</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Exclude: schizoaffective disorder, schizophrenia, schizophreniform disorder, delusional disorder, or other specified/unspecified schizophrenia spectrum disorders.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mdd-bce')"></div>
+        <div class="criterion-num" style="background:var(--depressive-dim); color:var(--depressive)">E</div>
+        <div class="criterion-content">
+          <div class="criterion-title">No lifetime history of manic or hypomanic episode</div>
+          <div class="criterion-sub">Exception: if manic/hypomanic episodes were substance-induced or due to medical condition</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note"><strong>Critical differential:</strong> The presence of even one past manic episode (not substance-induced) would change the diagnosis to Bipolar I. Hypomanic episode = Bipolar II. Always probe the full mood history.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PANEL: SPECIFIERS ══════════════ -->
+<div id="panel-specifiers" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--depressive-dim)">🔖</div>
+    <div>
+      <h2>Major Depressive Episode Specifiers</h2>
+      <div class="section-subtitle">Subtypes that refine diagnosis and guide treatment selection</div>
+    </div>
+    <div class="section-badge" style="background:var(--depressive-dim); color:var(--depressive)">TABLE 2</div>
+  </div>
+
+  <div class="criteria-intro">
+    Specifiers are <strong>added to the MDD diagnosis</strong> to describe the nature of the current (or most recent) episode. They refine the diagnosis and often indicate different treatment approaches. Multiple specifiers can apply simultaneously.
+  </div>
+
+  <div class="specifier-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))">
+    <div class="specifier-card" style="border-top-color:#d0a070">
+      <div class="specifier-tag" style="background:rgba(208,160,112,0.15); color:#d0a070">SPECIFIER</div>
+      <div class="specifier-name">Anxious Distress</div>
+      <div class="specifier-symptoms">Prominent anxiety symptoms: feeling keyed up/tense, unusually restless, difficulty concentrating due to worry, fear something awful may happen, feeling of losing control of oneself.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#a080c0">
+      <div class="specifier-tag" style="background:rgba(160,128,192,0.15); color:#a080c0">SPECIFIER</div>
+      <div class="specifier-name">Mixed Features</div>
+      <div class="specifier-symptoms">Presence of <strong>≥3 manic/hypomanic symptoms</strong> during the majority of days of a depressive episode, but full manic criteria not met. Increases risk of bipolar conversion.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:var(--depressive)">
+      <div class="specifier-tag">SPECIFIER</div>
+      <div class="specifier-name">Melancholic Features</div>
+      <div class="specifier-symptoms">Inability to experience pleasure (mood nonreactivity), distinct depressed mood worse in morning, early morning awakening, marked psychomotor retardation or agitation, significant anorexia/weight loss, excessive guilt. → Better response to antidepressants + ECT.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#c07070">
+      <div class="specifier-tag" style="background:rgba(192,112,112,0.15); color:#c07070">SPECIFIER</div>
+      <div class="specifier-name">Psychotic Features</div>
+      <div class="specifier-symptoms">Presence of mood-congruent OR mood-incongruent delusions or hallucinations. Mood-congruent: themes of worthlessness/guilt/death. Mood-incongruent: themes unrelated to depressive content.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#8090a8">
+      <div class="specifier-tag" style="background:rgba(128,144,168,0.15); color:#8090a8">SPECIFIER</div>
+      <div class="specifier-name">Catatonic Features</div>
+      <div class="specifier-symptoms">Catatonic behaviours: not actively relating to environment, mutism, posturing, agitation, mimicking another's speech (echolalia) or movements (echopraxia).</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:var(--bipolar)">
+      <div class="specifier-tag" style="background:var(--bipolar-dim); color:var(--bipolar)">SPECIFIER</div>
+      <div class="specifier-name">Atypical Features</div>
+      <div class="specifier-symptoms"><strong>Positive mood reactivity</strong> to some events (can still feel good briefly). Plus ≥2 of: significant weight gain/appetite increase, hypersomnia, heavy/leaden feelings in arms or legs, long-standing sensitivity to interpersonal rejection.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#7090c0">
+      <div class="specifier-tag" style="background:rgba(112,144,192,0.15); color:#7090c0">SPECIFIER</div>
+      <div class="specifier-name">Seasonal Pattern (SAD)</div>
+      <div class="specifier-symptoms">History of ≥2 years in which MDE episodes occur during one season (usually winter) and remit when the season ends. Uniquely indicated treatment: <strong>light therapy</strong> as first-line.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#b080a0">
+      <div class="specifier-tag" style="background:rgba(176,128,160,0.15); color:#b080a0">SPECIFIER</div>
+      <div class="specifier-name">Peripartum Onset</div>
+      <div class="specifier-symptoms">Onset of MDE during pregnancy or within <strong>4 weeks following delivery</strong>. Previously "postpartum" — renamed because ~50% of episodes begin during pregnancy, not after delivery.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="criteria-intro" style="border-left-color:var(--depressive)">
+    <strong>Treatment note:</strong> The <strong>melancholic specifier</strong> is associated with better response to pharmacotherapy (particularly TCAs and MAOIs) and ECT. The <strong>atypical specifier</strong> responds better to MAOIs than TCAs. Psychotic features require antipsychotic augmentation. Seasonal pattern → light therapy is uniquely first-line.
+  </div>
+</div>
+
+<!-- ══════════════ PANEL: MANIC EPISODE ══════════════ -->
+<div id="panel-mania" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--manic-dim)">⚡</div>
+    <div>
+      <h2>DSM-5-TR Criteria for a Manic Episode</h2>
+      <div class="section-subtitle">≥1 lifetime manic episode required for Bipolar I diagnosis</div>
+    </div>
+    <div class="section-badge" style="background:var(--manic-dim); color:var(--manic)">TABLE 3</div>
+  </div>
+
+  <div class="required-banner" style="background:var(--manic-dim); border-color:var(--manic); color:var(--manic)">
+    <div class="rb-icon">🧠</div>
+    <div><strong>DIGFAST Mnemonic</strong> — 7 Criterion B symptoms of mania</div>
+  </div>
+
+  <div class="mnemonic-grid">
+    <div class="mnem-card"><span class="mnem-letter">D</span><span class="mnem-word">Distractibility</span></div>
+    <div class="mnem-card"><span class="mnem-letter">I</span><span class="mnem-word">Increased activity</span></div>
+    <div class="mnem-card"><span class="mnem-letter">G</span><span class="mnem-word">Grandiosity</span></div>
+    <div class="mnem-card"><span class="mnem-letter">F</span><span class="mnem-word">Flight of ideas</span></div>
+    <div class="mnem-card"><span class="mnem-letter">A</span><span class="mnem-word">↓ Sleep needed</span></div>
+    <div class="mnem-card"><span class="mnem-letter">S</span><span class="mnem-word">Speech — pressured</span></div>
+    <div class="mnem-card"><span class="mnem-letter">T</span><span class="mnem-word">Thoughtless risk</span></div>
+  </div>
+
+  <div id="mania-criteria">
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">A</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Distinct period of abnormally and persistently elevated, expansive, or irritable mood</div>
+          <div class="criterion-sub">AND abnormally increased goal-directed activity or energy — lasting ≥1 week, most of the day, nearly every day (any duration if hospitalisation required)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Both elevated/irritable mood AND increased energy/activity must be present — mood change alone is insufficient. <strong>In hypomania: only 4 days required and no hospitalisation.</strong></div>
+      </div>
+    </div>
+
+    <div class="criteria-intro" style="margin:8px 0 12px; border-left-color:var(--manic)">
+      <strong>Criterion B:</strong> During the mood disturbance and energy increase, <strong>≥3 of the following</strong> (4 if mood is only irritable) are present to a significant degree and represent a noticeable change from usual behaviour:
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B1</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Inflated self-esteem or grandiosity</div>
+          <div class="criterion-sub">Uncritical self-confidence — may reach delusional intensity (G)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Ranges from unusual self-confidence to frank delusions of special powers, identity, or relationships. The person may believe they have unique abilities, a special mission, or famous connections.</div>
+        <div class="detail-examples"><span class="example-tag">Believing they don't need sleep</span><span class="example-tag">Delusional special powers</span><span class="example-tag">Inflated achievements</span></div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B2</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Decreased need for sleep</div>
+          <div class="criterion-sub">Feels rested after only 3 hours of sleep (A) — distinct from insomnia</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note"><strong>Critical distinction:</strong> Decreased <em>need</em> (feels energised despite little sleep) vs. insomnia (wants to sleep but can't). This is often the first symptom to emerge and a reliable early warning sign.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B3</div>
+        <div class="criterion-content">
+          <div class="criterion-title">More talkative than usual or pressure to keep talking</div>
+          <div class="criterion-sub">Pressured speech (S)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Speech is rapid, loud, difficult to interrupt. The person may talk continuously and shift between topics rapidly. In severe cases it becomes incoherent.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B4</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Flight of ideas or subjective experience that thoughts are racing</div>
+          <div class="criterion-sub">Rapid succession of loosely connected ideas (F)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Thoughts jump rapidly from topic to topic with only loose associations. Patient may describe their mind as going too fast, with many ideas arising simultaneously.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B5</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Distractibility</div>
+          <div class="criterion-sub">Attention too easily drawn to unimportant or irrelevant external stimuli (D)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Inability to filter irrelevant stimuli. The person cannot sustain attention on a topic because every minor sound, sight, or idea diverts them. Contributes to disorganised, goal-less behaviour.</div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B6</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Increase in goal-directed activity or psychomotor agitation</div>
+          <div class="criterion-sub">Social, work, school, or sexual activity increase; purposeless physical movement (I)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">May appear as taking on many projects simultaneously, excessive socialising, hypersexuality, or simply pacing, hand-wringing, and restlessness without direction.</div>
+        <div class="detail-examples"><span class="example-tag">Starting many projects</span><span class="example-tag">Hypersexuality</span><span class="example-tag">Pacing</span><span class="example-tag">Excessive social contact</span></div>
+      </div>
+    </div>
+
+    <div class="criterion-block">
+      <div class="criterion-header" onclick="toggleBlock(this)">
+        <div class="criterion-check" onclick="toggleCheck(event, this, 'mania')"></div>
+        <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">B7</div>
+        <div class="criterion-content">
+          <div class="criterion-title">Excessive involvement in activities that have a high potential for painful consequences</div>
+          <div class="criterion-sub">Impulsivity with high-risk behaviour (T)</div>
+        </div>
+        <div class="criterion-expand">▼</div>
+      </div>
+      <div class="criterion-detail">
+        <div class="detail-note">Uncharacteristic reckless decisions the person would recognise as problematic in their usual state. These are ego-syntonic during mania — the person doesn't recognise the risk.</div>
+        <div class="detail-examples"><span class="example-tag">Spending sprees</span><span class="example-tag">Sexual indiscretions</span><span class="example-tag">Reckless investments</span><span class="example-tag">Dangerous driving</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="required-banner" style="background:var(--manic-dim); border-color:var(--manic); color:var(--manic)">
+    <div class="rb-icon">✓</div>
+    <div><strong>Criteria C–D:</strong> Severity and exclusion criteria</div>
+  </div>
+
+  <div class="criterion-block">
+    <div class="criterion-header" onclick="toggleBlock(this)">
+      <div class="criterion-check" onclick="toggleCheck(event, this, 'mania-cd')"></div>
+      <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">C</div>
+      <div class="criterion-content">
+        <div class="criterion-title">Mood disturbance causes marked impairment or requires hospitalisation</div>
+        <div class="criterion-sub">Severe impairment in social or occupational functioning, OR hospitalisation to prevent harm, OR psychotic features present</div>
+      </div>
+      <div class="criterion-expand">▼</div>
+    </div>
+    <div class="criterion-detail">
+      <div class="detail-note">This distinguishes a <strong>manic episode</strong> from a <strong>hypomanic episode</strong> — hypomania does NOT cause marked impairment, does not require hospitalisation, and does not involve psychotic features. Criterion C is the key differentiator.</div>
+    </div>
+  </div>
+
+  <div class="criterion-block">
+    <div class="criterion-header" onclick="toggleBlock(this)">
+      <div class="criterion-check" onclick="toggleCheck(event, this, 'mania-cd')"></div>
+      <div class="criterion-num" style="background:var(--manic-dim); color:var(--manic)">D</div>
+      <div class="criterion-content">
+        <div class="criterion-title">Not attributable to physiological effects of a substance or another medical condition</div>
+      </div>
+      <div class="criterion-expand">▼</div>
+    </div>
+    <div class="criterion-detail">
+      <div class="detail-note"><strong>Exception:</strong> A manic episode that emerges during antidepressant treatment (e.g., medication, ECT) and persists at a full syndromal level beyond the physiological effect of that treatment is sufficient evidence for a manic episode → Bipolar I diagnosis.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-header" style="margin-top:8px">
+    <div class="section-icon" style="background:rgba(143,168,122,0.1)">🔸</div>
+    <div>
+      <h2>Mania vs. Hypomania — Key Distinctions</h2>
+    </div>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th class="bp1">Manic Episode (BP-I)</th>
+        <th class="bp2">Hypomanic Episode (BP-II)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Duration</td>
+        <td class="bp-yes">≥ 7 days</td>
+        <td class="bp-opt">≥ 4 consecutive days</td>
+      </tr>
+      <tr>
+        <td>Marked impairment</td>
+        <td class="bp-yes">Required (Criterion C)</td>
+        <td class="bp-no">Not severe enough</td>
+      </tr>
+      <tr>
+        <td>Hospitalisation</td>
+        <td class="bp-yes">May be required</td>
+        <td class="bp-no">Not required</td>
+      </tr>
+      <tr>
+        <td>Psychotic features</td>
+        <td class="bp-yes">May be present</td>
+        <td class="bp-no">Not present</td>
+      </tr>
+      <tr>
+        <td>Observable change</td>
+        <td class="bp-yes">Required</td>
+        <td class="bp-yes">Required (Criterion C & D)</td>
+      </tr>
+      <tr>
+        <td>Diagnosis implication</td>
+        <td class="bp-yes">→ Bipolar I</td>
+        <td class="bp-opt">→ Bipolar II (+ MDE required)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════════════ PANEL: BIPOLAR I VS II ══════════════ -->
+<div id="panel-bipolar" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--bipolar-dim)">⚖️</div>
+    <div>
+      <h2>Bipolar I vs. Bipolar II — Diagnostic Comparison</h2>
+      <div class="section-subtitle">Episode requirements and clinical distinctions</div>
+    </div>
+    <div class="section-badge" style="background:var(--bipolar-dim); color:var(--bipolar)">TABLE 4</div>
+  </div>
+
+  <div class="criteria-intro">
+    <strong>The core distinction:</strong> Bipolar I requires at least one <strong>full manic episode</strong> (marked impairment, possible hospitalisation). Bipolar II requires at least one <strong>hypomanic episode</strong> plus at least one MDE — and a full manic episode <em>must never have occurred</em>.
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Diagnostic Feature</th>
+        <th class="bp1">Bipolar I</th>
+        <th class="bp2">Bipolar II</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Manic episode required</td>
+        <td class="bp-yes">✓ Required (≥1 lifetime)</td>
+        <td class="bp-no">✗ Never present — rules out BP-II</td>
+      </tr>
+      <tr>
+        <td>Hypomanic episode</td>
+        <td class="bp-opt">May occur (not required)</td>
+        <td class="bp-yes">✓ Required (≥1 lifetime)</td>
+      </tr>
+      <tr>
+        <td>Major depressive episode</td>
+        <td class="bp-opt">May occur (not required)</td>
+        <td class="bp-yes">✓ Required (≥1 lifetime)</td>
+      </tr>
+      <tr>
+        <td>Episode duration (elevated mood)</td>
+        <td class="bp-yes">≥7 days (manic)</td>
+        <td class="bp-opt">≥4 consecutive days (hypomanic)</td>
+      </tr>
+      <tr>
+        <td>Functional impairment</td>
+        <td class="bp-yes">Marked impairment required</td>
+        <td class="bp-opt">Change observed but not severely impairing</td>
+      </tr>
+      <tr>
+        <td>Hospitalisation risk</td>
+        <td class="bp-yes">May require hospitalisation</td>
+        <td class="bp-no">Not severe enough for hospitalisation</td>
+      </tr>
+      <tr>
+        <td>Psychotic features</td>
+        <td class="bp-yes">May be present in manic phase</td>
+        <td class="bp-no">Absent in hypomanic phase</td>
+      </tr>
+      <tr>
+        <td>Misdiagnosis risk</td>
+        <td class="bp-opt">Often identified via dramatic presentation</td>
+        <td class="bp-yes">Frequently misdiagnosed as recurrent MDD</td>
+      </tr>
+      <tr>
+        <td>Prevalence</td>
+        <td>~1% lifetime</td>
+        <td>~1–2% lifetime</td>
+      </tr>
+      <tr>
+        <td>Suicide risk</td>
+        <td class="bp-yes">Highest among all mood disorders</td>
+        <td class="bp-yes">High — particularly during depressive phases</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <div class="section-header" style="margin-top:8px">
+    <div class="section-icon" style="background:rgba(143,168,122,0.1)">📋</div>
+    <div>
+      <h2>Cyclothymic Disorder</h2>
+      <div class="section-subtitle">Subthreshold bipolar spectrum — chronic instability below full episode criteria</div>
+    </div>
+  </div>
+
+  <div class="criteria-intro" style="border-left-color:var(--bipolar)">
+    Cyclothymia involves <strong>≥2 years</strong> of numerous subthreshold hypomanic AND depressive periods, never meeting full criteria for any episode. There is a 15–50% lifetime risk of conversion to Bipolar I or II.
+  </div>
+
+  <div class="specifier-grid">
+    <div class="specifier-card" style="border-top-color:#9090b0">
+      <div class="specifier-tag" style="background:rgba(144,144,176,0.15); color:#9090b0">CRITERIA A–B</div>
+      <div class="specifier-name">Core Requirement</div>
+      <div class="specifier-symptoms">≥2 years (≥1 yr children/adolescents) of numerous periods with both hypomanic <em>and</em> depressive symptoms, neither meeting full episode criteria. Symptoms present ≥50% of the time; never absent for >2 consecutive months.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#9090b0">
+      <div class="specifier-tag" style="background:rgba(144,144,176,0.15); color:#9090b0">CRITERION C</div>
+      <div class="specifier-name">Episode Exclusion</div>
+      <div class="specifier-symptoms">Criteria for MDE, manic episode, or hypomanic episode have <strong>never</strong> been met during the first 2 years. Once a full episode occurs, the diagnosis is upgraded.</div>
+    </div>
+    <div class="specifier-card" style="border-top-color:#9090b0">
+      <div class="specifier-tag" style="background:rgba(144,144,176,0.15); color:#9090b0">CRITERIA D–F</div>
+      <div class="specifier-name">Additional Requirements</div>
+      <div class="specifier-symptoms">Not explained by schizoaffective spectrum disorder. Not attributable to substance or medical condition. Causes clinically significant distress or impairment in functioning.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PANEL: TREATMENT ══════════════ -->
+<div id="panel-treatment" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--treatment-dim)">💊</div>
+    <div>
+      <h2>Treatment Approaches — Mood Disorders</h2>
+      <div class="section-subtitle">Pharmacological, biological, and psychotherapeutic interventions</div>
+    </div>
+    <div class="section-badge" style="background:var(--treatment-dim); color:var(--treatment)">TABLE 5</div>
+  </div>
+
+  <div class="criteria-intro">
+    Treatment selection is guided by the specific diagnosis, episode type (depressive vs. manic/hypomanic), severity, specifiers, and patient history. Monotherapy is preferred where possible; augmentation strategies used when response is inadequate.
+  </div>
+
+  <div class="treatment-grid">
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-pharm">Pharmacological</div>
+          <div class="treatment-name">SSRIs / SNRIs</div>
+          <div class="treatment-indication">First-line for MDD, PDD, PMDD, anxiety specifier</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Mechanism</div>
+          <div class="t-text">Inhibit serotonin (SSRIs) or serotonin + norepinephrine (SNRIs) reuptake. Therapeutic onset: 2–4 weeks.</div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">First-line Agents</div>
+          <div class="t-pills">
+            <span class="t-pill">Sertraline</span><span class="t-pill">Escitalopram</span><span class="t-pill">Fluoxetine</span><span class="t-pill">Venlafaxine (SNRI)</span><span class="t-pill">Duloxetine (SNRI)</span>
+          </div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Clinical Notes</div>
+          <div class="t-text">Caution in bipolar depression — may trigger manic switch. Not recommended as monotherapy in BP-I or BP-II without mood stabiliser cover.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-pharm">Pharmacological</div>
+          <div class="treatment-name">MAOIs / TCAs</div>
+          <div class="treatment-indication">Specifier-driven: melancholic, atypical, treatment-resistant MDD</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Agents</div>
+          <div class="t-pills">
+            <span class="t-pill">Phenelzine (MAOI)</span><span class="t-pill">Tranylcypromine (MAOI)</span><span class="t-pill">Amitriptyline (TCA)</span><span class="t-pill">Clomipramine (TCA)</span>
+          </div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Specifier Guidance</div>
+          <div class="t-text"><strong>Atypical specifier:</strong> MAOIs preferred over TCAs (superior response). <strong>Melancholic specifier:</strong> TCAs + ECT show strong response. Both classes reserved for treatment-resistant cases due to side-effect and safety profiles.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-bipolar">Bipolar</div>
+          <div class="treatment-name">Mood Stabilisers</div>
+          <div class="treatment-indication">Bipolar I and II — maintenance and acute phases</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">First-line Agents</div>
+          <div class="t-pills">
+            <span class="t-pill">Lithium</span><span class="t-pill">Valproate</span><span class="t-pill">Lamotrigine</span><span class="t-pill">Carbamazepine</span>
+          </div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Agent-Episode Matching</div>
+          <div class="t-text"><strong>Lithium:</strong> Best evidence for bipolar maintenance and suicide prevention. <strong>Lamotrigine:</strong> Preferred for bipolar depression maintenance. <strong>Valproate:</strong> Acute mania. Requires monitoring (renal, thyroid for lithium; hepatic for valproate).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-bipolar">Bipolar</div>
+          <div class="treatment-name">Atypical Antipsychotics</div>
+          <div class="treatment-indication">Acute mania, bipolar depression, adjunct in MDD</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Agents</div>
+          <div class="t-pills">
+            <span class="t-pill">Quetiapine</span><span class="t-pill">Olanzapine</span><span class="t-pill">Aripiprazole</span><span class="t-pill">Risperidone</span><span class="t-pill">Lurasidone</span>
+          </div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Clinical Notes</div>
+          <div class="t-text">Quetiapine FDA-approved for bipolar depression. Olanzapine + fluoxetine combination (Symbyax) also approved. Watch for metabolic side effects. In MDD with psychotic features, antipsychotic augmentation is required.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-bio">Biological</div>
+          <div class="treatment-name">Electroconvulsive Therapy (ECT)</div>
+          <div class="treatment-indication">Severe MDD, melancholic specifier, psychotic MDD, treatment-resistant</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Indications</div>
+          <div class="t-text">Treatment-resistant MDD, severe MDD with psychotic features, melancholic specifier, imminent suicide risk requiring rapid response, catatonic features, pregnancy (where pharmacotherapy is contraindicated).</div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Efficacy</div>
+          <div class="t-text">Highest acute response rate of any treatment for severe depression (60–80%). Main side effect: transient anterograde memory impairment. Requires anaesthesia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-bio">Biological</div>
+          <div class="treatment-name">Light Therapy</div>
+          <div class="treatment-indication">Seasonal pattern (SAD) specifier — uniquely first-line</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Protocol</div>
+          <div class="t-text">10,000 lux light box for 20–30 minutes each morning. Begin in early autumn before symptom onset. Effects typically seen within 1–2 weeks. Can be combined with antidepressants.</div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Caution</div>
+          <div class="t-text">May trigger hypomania or manic episode in bipolar patients. Careful monitoring required when seasonal pattern co-occurs with bipolar spectrum diagnoses.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-psycho">Psychotherapy</div>
+          <div class="treatment-name">Cognitive Behavioural Therapy (CBT)</div>
+          <div class="treatment-indication">MDD, dysthymia, anxiety specifier — acute and maintenance</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">Core Techniques</div>
+          <div class="t-text">Identifying and challenging cognitive distortions, behavioural activation, activity scheduling, relapse prevention. Evidence-based for MDD as monotherapy (mild-moderate) or combined with pharmacotherapy (moderate-severe).</div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Relapse Prevention</div>
+          <div class="t-text">Mindfulness-Based Cognitive Therapy (MBCT) is specifically recommended for recurrent MDD to reduce relapse risk in patients with ≥3 prior episodes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="treatment-card">
+      <div class="treatment-card-header" onclick="toggleTreatment(this)">
+        <div>
+          <div class="treatment-type-badge badge-psycho">Psychotherapy</div>
+          <div class="treatment-name">Interpersonal Therapy (IPT)</div>
+          <div class="treatment-indication">MDD — particularly grief, role transitions, interpersonal disputes</div>
+        </div>
+        <div class="treatment-expand-btn">▼</div>
+      </div>
+      <div class="treatment-body">
+        <div class="t-section">
+          <div class="t-label">IPT Focus Areas</div>
+          <div class="t-text">Structured 12–16 session approach targeting four problem areas:</div>
+          <div class="t-pills" style="margin-top:8px">
+            <span class="t-pill">Grief / bereavement</span><span class="t-pill">Role transitions</span><span class="t-pill">Interpersonal disputes</span><span class="t-pill">Interpersonal deficits</span>
+          </div>
+        </div>
+        <div class="t-section">
+          <div class="t-label">Evidence Base</div>
+          <div class="t-text">Originally developed specifically for MDD. Comparable efficacy to CBT in acute treatment. Also effective for peripartum depression and adolescent MDD.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ PANEL: CLINICAL DECISION ══════════════ -->
+<div id="panel-decision" class="panel">
+  <div class="section-header">
+    <div class="section-icon" style="background:var(--gold-dim)">🧭</div>
+    <div>
+      <h2>Clinical Decision Algorithm</h2>
+      <div class="section-subtitle">Step-by-step differential diagnostic pathway for mood disorders</div>
+    </div>
+    <div class="section-badge" style="background:var(--gold-dim); color:var(--gold)">TABLE 6</div>
+  </div>
+
+  <div class="criteria-intro">
+    Work through these steps sequentially. Each step rules in or rules out a diagnostic category. The algorithm follows DSM-5-TR hierarchical exclusion logic.
+  </div>
+
+  <div class="decision-wrap">
+    <div class="decision-title">Step-by-Step Differential Diagnosis</div>
+
+    <div class="decision-step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <strong>Rule out organic and substance causes.</strong> Are mood symptoms attributable to a general medical condition (hypothyroidism, Cushing's, stroke, TBI) or direct physiological effects of a substance (steroids, alcohol, stimulants)?
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:#d08080; color:#d08080">Yes → Substance/Medical-induced mood disorder</span>
+          <span class="outcome-tag" style="border-color:var(--bipolar); color:var(--bipolar)">No → Continue to Step 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <strong>Has the patient ever had a full manic episode?</strong> Distinct period of elevated/irritable mood + increased energy, ≥7 days, causing marked impairment (or any duration if hospitalised).
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:var(--manic); color:var(--manic)">Yes → Bipolar I Disorder</span>
+          <span class="outcome-tag" style="border-color:var(--bipolar); color:var(--bipolar)">No → Continue to Step 3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <strong>Has the patient ever had a hypomanic episode AND a major depressive episode?</strong> Hypomania = ≥4 days elevated/irritable mood, observable change, no marked impairment, no psychosis.
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:var(--bipolar); color:var(--bipolar)">Yes (both) → Bipolar II Disorder</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Continue to Step 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">4</div>
+      <div class="step-text">
+        <strong>Does the patient meet full criteria for a Major Depressive Episode?</strong> ≥5 of 9 A-criteria (incl. depressed mood or anhedonia) for ≥2 weeks, with clinically significant impairment.
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:var(--depressive); color:var(--depressive)">Yes → MDD (single or recurrent)</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Continue to Step 5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">5</div>
+      <div class="step-text">
+        <strong>Has the patient had persistent depressed mood for ≥2 years without relief (chronic, lower-level)?</strong> With ≥2 associated B criteria. Never without symptoms >2 consecutive months.
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:#9a9490; color:#9a9490">Yes → Persistent Depressive Disorder (PDD)</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Continue to Step 6</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">6</div>
+      <div class="step-text">
+        <strong>Are subthreshold hypomanic AND depressive periods present for ≥2 years, cycling chronically?</strong> Neither set of symptoms ever meets full episode criteria.
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:#9090b0; color:#9090b0">Yes → Cyclothymic Disorder</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Continue to Step 7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">7</div>
+      <div class="step-text">
+        <strong>Is the patient a child or adolescent (age 6–18) with severe, frequent temper outbursts AND persistent irritability between outbursts for ≥12 months?</strong>
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:#c0a870; color:#c0a870">Yes → DMDD</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Continue to Step 8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-step">
+      <div class="step-num">8</div>
+      <div class="step-text">
+        <strong>Is the patient a woman with cyclical mood/physical symptoms in the premenstrual phase, remitting after menses, present in most cycles for ≥2 symptomatic cycles?</strong>
+        <div class="step-outcomes">
+          <span class="outcome-tag" style="border-color:#c090b0; color:#c090b0">Yes → PMDD (provisional or confirmed)</span>
+          <span class="outcome-tag" style="border-color:var(--text-muted); color:var(--text-muted)">No → Consider Other Specified / Unspecified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <strong>Always exclude psychotic spectrum disorders first.</strong> If the mood episode occurs exclusively in the context of schizoaffective disorder, schizophrenia, or delusional disorder — a separate mood disorder diagnosis is not made.
+  </div>
+
+  <div class="criteria-intro" style="border-left-color:var(--gold)">
+    <strong>Probe questions for mood history:</strong> "Has there ever been a period when you felt unusually happy, energetic, or on top of the world for several days at a stretch?" / "Did you ever need much less sleep than usual and still feel fine?" / "Has anyone close to you ever said you were behaving unusually, making risky decisions, or speaking very fast?" A "no" to all these in a depressive presentation strongly supports unipolar over bipolar diagnosis.
+  </div>
+</div>
+
+</main>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function showPanelFromBtn(id) {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  panels.forEach(p => p.classList.remove('active'));
+  tabBtns.forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  // Find matching tab button by panel id
+  tabBtns.forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+      b.classList.add('active');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleBlock(header) {
+  const block = header.parentElement;
+  block.classList.toggle('expanded');
+}
+
+function toggleCheck(event, checkbox, counterGroup) {
+  event.stopPropagation();
+  checkbox.classList.toggle('checked');
+  const block = checkbox.closest('.criterion-block');
+  if (block) {
+    block.classList.toggle('checked', checkbox.classList.contains('checked'));
+  }
+  updateCounts();
+}
+
+function toggleTreatment(header) {
+  const card = header.parentElement;
+  card.classList.toggle('expanded');
+}
+
+function updateCounts() {
+  const mddChecked = document.querySelectorAll('#mdd-criteria .criterion-check.checked').length;
+  const mddEl = document.getElementById('mddSymCount');
+  const mddBadge = document.getElementById('mddThresholdBadge');
+
+  if (mddEl) mddEl.textContent = mddChecked;
+  if (mddBadge) {
+    if (mddChecked >= 5) {
+      mddBadge.textContent = '✓ Criterion A met (' + mddChecked + '/9)';
+      mddBadge.className = 'sym-threshold met';
+    } else {
+      mddBadge.textContent = 'Need ≥ 5 of 9 · ' + mddChecked + ' checked';
+      mddBadge.className = 'sym-threshold not-met';
+    }
+  }
+
+  const totalChecked = document.querySelectorAll('.criterion-check.checked').length;
+  const totalAll = document.querySelectorAll('.criterion-check').length;
+  const badge = document.getElementById('progressBadge');
+  if (badge) badge.textContent = totalChecked + ' / ' + totalAll + ' checked';
+}
+
+function expandAll() {
+  document.querySelectorAll('.criterion-block').forEach(b => b.classList.add('expanded'));
+  document.querySelectorAll('.treatment-card').forEach(c => c.classList.add('expanded'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.criterion-block').forEach(b => b.classList.remove('expanded'));
+  document.querySelectorAll('.treatment-card').forEach(c => c.classList.remove('expanded'));
+}
+
+function clearChecks() {
+  document.querySelectorAll('.criterion-check').forEach(c => c.classList.remove('checked'));
+  document.querySelectorAll('.criterion-block').forEach(b => b.classList.remove('checked'));
+  updateCounts();
+}
+
+// Init
+updateCounts();
+</script>
+</body>
+</html>
